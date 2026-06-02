@@ -30,11 +30,11 @@ if [[ -z "$CERTBOT_VALIDATION" ]]; then
 fi
 
 ########### LOAD COMMON FUNCTIONS ##############
-if [[ ! -f /usr/local/sbin/uw_networks_api_common.sh ]]; then
-    echo "Common function file not found: /usr/local/sbin/uw_networks_api_common.sh" >&2
+if [[ ! -f /etc/letsencrypt/scripts/uw_networks_api_common.sh ]]; then
+    echo "Common function file not found: /etc/letsencrypt/scripts/uw_networks_api_common.sh" >&2
 	exit 1
 fi
-. /usr/local/sbin/uw_networks_api_common.sh
+. /etc/letsencrypt/scripts/uw_networks_api_common.sh
 
 # Check that the previously created temp files are present, and load their data into variables.
 if [[ ! -f /tmp/CERTBOT_$CERTBOT_IDENTIFIER/RECORD_ID ]]; then

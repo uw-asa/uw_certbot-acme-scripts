@@ -6,39 +6,41 @@ These scripts should allow a single server to be responsible for keeping and ren
 
 Using the `--manual` plugin for certbot will mean that certificates *won't* auto-renew **unless** you provide a `--manual-auth-hook` that can handle it automatically, and that's what these scripts seek to accomplish. It's good practice to also cleanup after yourself and not leave the DNS TXT record out there, so use the `--manual-cleanup-hook` as well.
 
-# Script Descriptions
+## Script Descriptions
 
-## Networks API
+### Networks API
 
 The **uw_networks_api_\*.sh** scripts are designed to be called during certbot certificate requests and renewals as arguments to the `certbot` `--manual-auth-hook` and `--manual-cleanup-hook` parameters. The `_common.sh` script contains common functions that both the auth and cleanup hooks need to run, and are sourced into both scripts at runtime.
 
-## iDRAC Deployment
+### iDRAC Deployment
 
 The **uw_certbot_deploy_idrac.sh** script is passed to `certbot` as an argument to the `--deploy-hook` parameter, and is run upon a successful certificate renewal.
 
 **NOTE:** Dell iDRACs have specific needs for their certificate algorithm and key size - specifically they need RSA/2048 certs. They don't like Elliptic Curve certs. See the examples below.
 
-### Requirements for iDRAC Deployment
+#### Requirements for iDRAC Deployment
 
 This script uses the Dell `idracadm7` executable to communicate with the target iDRAC controller, which in turn also requires the `openssl-devel` package be installed on the system.
 
+**Warning:** Make sure that your server's iDRAC is supported by the Dell iDRAC Tools for Linux before using `idracadm7` on it. Older hardware may lock up or freeze if it is not supported, or if they do not support these kinds of certificates.
+
 ## Script installation
 
-Place script files as below:
+Place script files as below: (create the `/etc/letsencrypt/scripts/` folder first)
 
-```
-/usr/local/sbin
+```txt
+/etc/letsencrypt/scripts/
     uw_certbot_deploy_idrac.sh
     uw_networks_api_auth_txt.sh
     uw_networks_api_common.sh
     uw_networks_api_txt_cleanup.sh
 ```
 
-Scripts need to be executable (`sudo chmod +x /usr/local/sbin/uw_*.sh`), and should be owned by root (`sudo chown root:root /usr/local/sbin/uw_*.sh`)
+Scripts need to be executable (`sudo chmod +x /etc/letsencrypt/scripts/uw_*.sh`), and should be owned by root (`sudo chown root:root /etc/letsencrypt/scripts/uw_*.sh`)
 
-Do not place scripts in `/etc/letsencrypt/renewal-hooks/` directories, as scripts in those locations will be run by all certbot renewals, not just as needed. These scripts will be run by the renewal process dictated by the configuration automatically generated in `/etc/letsencrypt/renewal/*.conf`.
+Do not place these particular scripts in `/etc/letsencrypt/renewal-hooks/` directories, as scripts in those locations will be run by **all** certbot renewals, not just as needed. These scripts will be run by the renewal process dictated by the configuration automatically generated in `/etc/letsencrypt/renewal/*.conf`.
 
-# Configuration and Secrets
+### Configuration and Secrets
 
 These scripts rely on a couple files being present on the system running certbot to be able to communicate with the UW Networks API and Dell iDRAC servers. These settings are hard-coded into the scripts, but can be modified as needed. This has been done to try and limit / protect ACME accounts and iDRAC login credentials from existing in the scripts themselves.
 
@@ -46,17 +48,17 @@ These files should both be set to read/write only by the root user (`sudo chown 
 
 File locations expected:
 
-```
+```txt
 /etc/letsencrypt/
     uw_networks_dns_tokens
     uw_idrac_auth_creds
 ```
 
-## UW Networks API
+### UW Networks API
 
 The UW Networks API can use Bearer Tokens for authentication. UW Networks API Tokens are Per-Contact Group. You'll need to create separate tokens for each group you need to manipulate.
 
-UW Networks Contact Groups: https://networks.uw.edu/networks/contact/groups
+UW Networks Contact Groups: <https://networks.uw.edu/networks/contact/groups>
 
 The tokens for the API are stored in a plan text file at: `/etc/letsencrypt/uw_networks_dns_tokens`
 
@@ -76,7 +78,7 @@ This Token file is called by the Auth and Cleanup scripts, and is set in those s
 TOKEN_FILE="/etc/letsencrypt/uw_networks_dns_tokens"
 ```
 
-## Dell iDRAC Controllers / idracadm7 Username and Passwords.
+### Dell iDRAC Controllers / idracadm7 Username and Passwords
 
 The username and password for running remote commands against iDRAC controllers is stored in a plain text file at: `/etc/letsencrypt/uw_idrac_auth_creds`.
 
@@ -88,19 +90,17 @@ idrac.fully.qualified.domain.name=username:password
 
 For example: `server-idrac.subdomain.washington.edu=adminuser:sup3r$ecretPassw0rd`
 
-**NOTE**: the script expects the `=` character as a delimiter from the hostname, and the `:` character as a delimiter between the username and password. Therefore, do not use `=` or `:` in your passwords for this.
-
 The setting to change in the script if you want the credential file to be somewhere else is at the top of the script:
 
 ```sh
 IDRAC_CREDENTIALS="/etc/letsencrypt/uw_idrac_auth_creds"
 ```
 
-# Certbot Command Examples
+## Certbot Command Examples
 
 Here are some command examples that use these scripts:
 
-## Create a new certificate for an iDRAC Controller
+### Create a new certificate for an iDRAC Controller
 
 ```sh
 sudo certbot certonly \
@@ -118,15 +118,15 @@ sudo certbot certonly \
     -v # be verbose
 ```
 
-# Resources
+## Resources
 
-- UW Networks API https://tools.s.uw.edu/openapi/networks/
+- UW Networks API <https://tools.s.uw.edu/openapi/networks/>
 
 - Certbot Docs
-    - Pre and Post Validation Hooks https://eff-certbot.readthedocs.io/en/stable/using.html#pre-and-post-validation-hooks
-    - Renewal configuration files: https://eff-certbot.readthedocs.io/en/stable/using.html#renewal-config-file
-    - Deploy Hook environment variables are only listed in the command-line options: https://eff-certbot.readthedocs.io/en/stable/using.html#certbot-command-line-options
+  - Pre and Post Validation Hooks <https://eff-certbot.readthedocs.io/en/stable/using.html#pre-and-post-validation-hooks>
+  - Renewal configuration files: <https://eff-certbot.readthedocs.io/en/stable/using.html#renewal-config-file>
+  - Deploy Hook environment variables are only listed in the command-line options: <https://eff-certbot.readthedocs.io/en/stable/using.html#certbot-command-line-options>
 
-# Support
+## Support
 
 File an issue report on this repository.

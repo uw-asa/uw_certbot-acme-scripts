@@ -39,11 +39,11 @@ API_URL="https://api.networks.uw.edu/v1/dns/fqdns/$CERTBOT_IDENTIFIER/records?up
 
 
 ########### LOAD COMMON FUNCTIONS ##############
-if [[ ! -f /usr/local/sbin/uw_networks_api_common.sh ]]; then
-    echo "Common function file not found: /usr/local/sbin/uw_networks_api_common.sh" >&2
+if [[ ! -f /etc/letsencrypt/scripts/uw_networks_api_common.sh ]]; then
+    echo "Common function file not found: /etc/letsencrypt/scripts/uw_networks_api_common.sh" >&2
 	exit 1
 fi
-. /usr/local/sbin/uw_networks_api_common.sh
+. /etc/letsencrypt/scripts/uw_networks_api_common.sh
 
 ########## FUNCTIONS ###########
 
