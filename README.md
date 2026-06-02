@@ -83,12 +83,12 @@ The username and password for running remote commands against iDRAC controllers 
 File Structure:
 
 ```txt
-idrac.fullly.qualified.domain.name=username:password
+idrac.fully.qualified.domain.name=username:password
 ```
 
 For example: `server-idrac.subdomain.washington.edu=adminuser:sup3r$ecretPassw0rd`
 
-**NOTE**: the script expects the `=` character as a delimiter from the hostname, and the `:` character as a delimiter between the username and password. Therefore, do no use `=` or `:` in your passwords for this.
+**NOTE**: the script expects the `=` character as a delimiter from the hostname, and the `:` character as a delimiter between the username and password. Therefore, do not use `=` or `:` in your passwords for this.
 
 The setting to change in the script if you want the credential file to be somewhere else is at the top of the script:
 

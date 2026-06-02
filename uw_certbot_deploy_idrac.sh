@@ -33,7 +33,7 @@ fi
 ########## FUNCTIONS ###########
 # Function to load credentials for the iDRAC getting the new certificates
 function load_idrac_credentials {
-    # Credentials must be listed as "idrac.fullly.qualified.domain.name=username:password"
+    # Credentials must be listed as "idrac.fully.qualified.domain.name=username:password"
     # One set of credentials per line
     if [[ -z "$1" ]]; then
         echo "You must pass a domain string to the load_idrac_credentials function" >&2
