@@ -112,9 +112,9 @@ sudo certbot certonly \
     --eab-hmac-key "$EABHMACKEY" \
     --cert-name server-idrac.subdomain.uw.edu \
     --preferred-challenges=dns \ # must be set, as http challenge is the default
-    --manual-auth-hook /usr/local/sbin/uw_networks_api_auth_txt.sh \
-    --manual-cleanup-hook /usr/local/sbin/uw_networks_api_txt_cleanup.sh \
-    --deploy-hook /usr/local/sbin/uw_certbot_deploy_idrac.sh \ # use the deploy hook on success and renewal
+    --manual-auth-hook /etc/letsencrypt/scripts/uw_networks_api_auth_txt.sh \
+    --manual-cleanup-hook /etc/letsencrypt/scripts/uw_networks_api_txt_cleanup.sh \
+    --deploy-hook /etc/letsencrypt/scripts/uw_certbot_deploy_idrac.sh \ # use the deploy hook on success and renewal
     -v # be verbose
 ```
 
