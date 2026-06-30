@@ -107,7 +107,7 @@ sudo certbot certonly \
     --manual --expand -d server-idrac.subdomain.uw.edu \
     --key-type rsa --rsa-key-size 2048 \ # Settings specifically needed for iDRAC controllers
     --agree-tos --email someaddress@uw.edu \
-    --server https://acme.sectigo.com/v2/InCommonRSAOV \ # use the InCommon ACME Server, not letsencrypt certs
+    --server https://acme-us.certinext.io/v1/directory \ # use the InCommon ACME Server, not letsencrypt certs
     --eab-kid "$EABKID" \ # use environment variables if set, or paste directly into command
     --eab-hmac-key "$EABHMACKEY" \
     --cert-name server-idrac.subdomain.uw.edu \
