@@ -103,6 +103,9 @@ Here are some command examples that use these scripts:
 ### Create a new certificate for an iDRAC Controller
 
 ```sh
+# set env variables before if you don't want to paste them directly in to the command below
+EABKID=<your EAB KID / Account ID>
+EABHMACKEY=<your EAB HMAC Key>
 sudo certbot certonly \
     --manual --expand -d server-idrac.subdomain.uw.edu \
     --key-type rsa --rsa-key-size 2048 \ # Settings specifically needed for iDRAC controllers

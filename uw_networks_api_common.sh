@@ -35,14 +35,14 @@ function load_token {
 
 # Helper function, gets just the subdomain.domain.tld string from the IDENTIFIER
 function get_group_domain {
-    if [[ -z "$1" ]]; then
+    if [[ -z "$CERTBOT_IDENTIFIER" ]]; then
         echo "You must pass the CERTBOT_IDENTIFIER parameter to get_group_domain" >&2
         return 1
     fi
     # Need to pull out just the main subdomain from the identifier in order to look up the Token
     # the below section creates an array named "urlparts" with each section of the CERTBOT_IDENTIFIER
     # URL broken apart by periods by setting IFS (Internal Field Separator).
-    IFS='.' read -r -a urlparts <<< "$1"
+    IFS='.' read -r -a urlparts <<< "$CERTBOT_IDENTIFIER"
 
     # Finally we return the last 3 elements of the $urlparts using negative indexing on the array
     # as a string. This should always return the "subdomain.washington.edu" or "subdomain.uw.edu" text.
